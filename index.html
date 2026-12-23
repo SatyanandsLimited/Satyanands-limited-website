@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,8 +7,21 @@
 <meta name="description" content="Satyanand's Limited — Indian sweets, plaited raksha thread and religious festival items.">
 <link rel="manifest" href="manifest.json">
 <title>Satyanand's Limited | Est. 2024</title>
+
 <style>
-:root{--navy:#071a35;--navy2:#102b50;--navy3:#183a63;--gold:#d5ad48;--gold2:#f1d889;--cream:#fbf8f0;--paper:#fffdf8;--line:#e7dcc0;--muted:#6d6a63;--ink:#10213b;--green:#1b8a50}
+:root{
+--navy:#071a35;
+--navy2:#102b50;
+--navy3:#183a63;
+--gold:#d5ad48;
+--gold2:#f1d889;
+--cream:#fbf8f0;
+--paper:#fffdf8;
+--line:#e7dcc0;
+--muted:#6d6a63;
+--ink:#10213b;
+--green:#1b8a50;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.55}
@@ -21,7 +34,7 @@ nav{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
 nav a{color:#fff8e8;text-decoration:none;font:700 12px Arial,sans-serif;padding:10px 13px;border-radius:24px}
 nav a:hover{color:var(--gold2);background:#ffffff0a}
 .menu-toggle{display:none;margin-left:auto;border:1px solid var(--gold);border-radius:12px;background:transparent;color:#fff8e8;padding:10px 12px;font:700 13px Arial,sans-serif}
-.hero{position:relative;overflow:hidden;text-align:center;padding:78px 20px 86px;color:#fff8e8;background:radial-gradient(ellipse at 50% 0%,#214674 0%,transparent 52%),linear-gradient(135deg,#06152d,#102e53);border-bottom:4px solid var(--gold)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:78px 20px 86px;color:#fff8e8;background:radial-gradient(ellipse at 50% 0%,#214674 0%,transparent 52%),linear-gradient(135deg,#06152d,#102e53);border-bottom:4px solid var(--gold);background-size:cover;background-position:center}
 .hero .mark{width:126px;height:126px;object-fit:contain;margin:0 auto 17px;padding:8px;background:#fffdf8;border:2px solid var(--gold);border-radius:50%}
 .hero .eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
 .hero h2{font-size:clamp(36px,7vw,70px);line-height:1.06;margin:0 0 17px;color:#fff9e9}
@@ -89,6 +102,8 @@ footer{text-align:center;background:#040d1b;color:#cbd2df;padding:29px 18px;font
 footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 .install{display:none;position:fixed;bottom:15px;left:15px;right:15px;z-index:50;background:var(--paper);padding:16px;border:1px solid var(--gold);border-radius:16px;box-shadow:0 8px 30px #0003;font:14px Arial,sans-serif}
 .install button{float:right;border:0;background:var(--navy);color:#fff;border-radius:20px;padding:8px 13px}
+.offline-status{position:fixed;bottom:0;left:0;right:0;z-index:60;padding:10px;text-align:center;background:#8b2731;color:#fff;font:700 12px Arial,sans-serif;display:none}
+.offline-status.show{display:block}
 @media(max-width:760px){
 .top{padding:10px 14px;gap:10px}.logo{width:54px;height:54px}.brand h1{font-size:20px}.brand p{font-size:8px;letter-spacing:.08em}
 .menu-toggle{display:block}.top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 16px;background:var(--navy);flex-direction:column}
@@ -103,19 +118,30 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 .contact{padding:42px 20px}
 }
 @media(max-width:390px){.brand h1{font-size:17px}.grid{grid-template-columns:1fr 1fr}.order-row{grid-template-columns:minmax(0,1fr) 55px 76px 28px}.pic{height:125px}}
-@media print{header,.hero,.steps,#products,.contact,footer,.install,.wa,.add{display:none!important}.wrap{padding:8px!important}.order{border:0;box-shadow:none}.confirmation{display:block!important;break-inside:avoid}}
+@media print{header,.hero,.steps,#products,.contact,footer,.install,.wa,.add,.offline-status{display:none!important}.wrap{padding:8px!important}.order{border:0;box-shadow:none}.confirmation{display:block!important;break-inside:avoid}}
 </style>
 </head>
+
 <body>
-<header><div class="top">
+<header>
+<div class="top">
 <img src="logo.png" class="logo" alt="Satyanand's Limited logo">
-<div class="brand"><h1>Satyanand's Limited</h1><p>Indian Sweets • Raksha Thread • Religious Essentials</p></div>
+<div class="brand">
+<h1>Satyanand's Limited</h1>
+<p>Indian Sweets • Raksha Thread • Religious Essentials</p>
+</div>
 <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false">☰ Menu</button>
-<nav id="mainNav"><a href="#products">Products</a><a href="#order">Order</a><a href="#contact">Contact</a></nav>
-</div></header>
+<nav id="mainNav">
+<a href="#products">Products</a>
+<a href="#order">Order</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
 
 <div id="festivalRibbon" class="festival-ribbon" aria-live="polite"></div>
-<section class="hero">
+
+<section class="hero" id="hero">
 <img src="logo.png" class="mark" alt="Satyanand's Limited">
 <p class="eyebrow">Satyanand's Limited · Est. 2024</p>
 <h2 id="heroHeading">Tradition, <em>Made Special.</em></h2>
@@ -143,6 +169,7 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 <div class="order">
 <h2 class="title">Build Your Order</h2>
 <p class="notice">Choose your products and quantities; your total updates automatically. Items marked “Price on request” must be confirmed with us. Submitting sends an order request—your order is not confirmed until we contact you.</p>
+
 <div id="orderRows"></div>
 <button class="add" type="button" onclick="addRow()">+ Add another product</button>
 
@@ -155,13 +182,15 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 
 <section style="margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fffdf8">
 <h3 style="margin:0 0 8px;color:var(--navy)">Payment currency</h3>
-<div class="field"><label for="paymentCurrency">Choose currency</label>
+<div class="field">
+<label for="paymentCurrency">Choose currency</label>
 <select id="paymentCurrency" onchange="updateCurrencyPreview()">
 <option value="TTD">TTD — Trinidad & Tobago Dollar</option>
 <option value="USD">USD — US Dollar</option>
 <option value="CAD">CAD — Canadian Dollar</option>
 <option value="GBP">GBP — British Pound</option>
-</select></div>
+</select>
+</div>
 <div class="confirm-line"><span>Estimated amount</span><strong id="currencyEstimate">TT$0.00</strong></div>
 <p id="currencyRateInfo" class="notice">Foreign currency rates are subject to administrator approval. TTD remains the base currency.</p>
 </section>
@@ -186,11 +215,11 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 
 <section id="orderConfirmation" class="confirmation" hidden aria-live="polite">
 <div class="confirm-icon">✓</div>
-<h3>We received your order request!</h3>
-<p>Your request has been saved. It is <strong>awaiting confirmation</strong> from Satyanand’s Limited. Please keep your order number for reference.</p>
+<h3 id="confirmationHeading">Order request saved</h3>
+<p id="confirmationMessage">Your request is awaiting confirmation from Satyanand’s Limited.</p>
 <div class="confirm-number">Order number: <strong id="confirmedOrderNumber"></strong></div>
 <div id="confirmedOrderDetails"></div>
-<p class="notice">We will contact you on the phone number provided to confirm your order.</p>
+<p class="notice" id="confirmationFootnote">Please keep your order number for reference.</p>
 <button class="add" type="button" onclick="window.print()">Print / Save this confirmation</button>
 </section>
 </div>
@@ -198,7 +227,10 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 
 <section class="wrap">
 <h2 class="title">Free Items</h2>
-<div class="free"><strong>🌿 Fresh flowers • Neem leaf • Bay leaf — FREE</strong><p class="notice">These are listed as free items and are not added to the order total.</p></div>
+<div class="free">
+<strong>🌿 Fresh flowers • Neem leaf • Bay leaf — FREE</strong>
+<p class="notice">These are listed as free items and are not added to the order total.</p>
+</div>
 </section>
 
 <section class="wrap contact" id="contact">
@@ -209,27 +241,42 @@ footer strong{font:700 17px Georgia,serif;color:var(--gold2)}
 </section>
 </main>
 
-<footer><strong>Satyanand's Limited</strong><br>Est. 2024<br>© 2026 Satyanand's Limited. All rights reserved.</footer>
-<div class="install" id="install"><button onclick="this.parentElement.style.display='none'">Close</button><strong>Add Satyanand's Limited to your home screen</strong><br><small>Use your browser menu and choose “Add to Home screen” if available.</small></div>
+<footer>
+<strong>Satyanand's Limited</strong><br>
+Est. 2024<br>
+© 2026 Satyanand's Limited. All rights reserved.
+</footer>
+
+<div class="install" id="install">
+<button onclick="this.parentElement.style.display='none'">Close</button>
+<strong>Add Satyanand's Limited to your home screen</strong><br>
+<small>Use your browser menu and choose “Add to Home screen” if available.</small>
+</div>
+
+<div class="offline-status" id="offlineStatus">You are offline. Orders can be saved on this device and sent when internet returns.</div>
 
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
 <script src="product.js"></script>
+
 <script>
 "use strict";
 
+/* FIREBASE CONNECTION */
 const firebaseConfig={
- apiKey:"AIzaSyCVI8gDAYlG9ocCO8Od8TQ44auxPZhkx1E",
- authDomain:"satyanand-s-limited.firebaseapp.com",
- projectId:"satyanand-s-limited",
- storageBucket:"satyanand-s-limited.firebasestorage.app",
- messagingSenderId:"563244813133",
- appId:"1:563244813133:web:ded929fafeac63f71f0504",
- measurementId:"G-ELFTP9HHJM"
+apiKey:"AIzaSyCVI8gDAYlG9ocCO8Od8TQ44auxPZhkx1E",
+authDomain:"satyanand-s-limited.firebaseapp.com",
+projectId:"satyanand-s-limited",
+storageBucket:"satyanand-s-limited.firebasestorage.app",
+messagingSenderId:"563244813133",
+appId:"1:563244813133:web:ded929fafeac63f71f0504",
+measurementId:"G-ELFTP9HHJM"
 };
+
 const firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(firebaseConfig);
 const db=firebaseApp.firestore();
 
+/* DEFAULT PRODUCTS */
 const DEFAULT_PRODUCTS=[
 {id:"gulab-jamun",name:"Gulab Jamun",description:"Traditional Indian sweet.",price:3,unit:"pc",tax:"zero",active:true},
 {id:"ladoo",name:"Ladoo",description:"Traditional sweet ladoo.",price:3,unit:"pc",tax:"zero",active:true},
@@ -239,184 +286,847 @@ const DEFAULT_PRODUCTS=[
 {id:"flour-parsad",name:"Flour Parsad",description:"Fresh flour parsad.",price:150,unit:"lb",tax:"zero",active:true},
 {id:"raksha-thread",name:"Plaited Raksha Thread",description:"Hand-plaited raksha thread for pujas and religious celebrations.",price:14,unit:"pc",tax:"inclusive",active:true,image:"images/raksha-thread.png"}
 ];
+
 const DEFAULT_FREE=[
 {id:"fresh-flowers",name:"Fresh flowers",description:"Fresh flowers for puja and religious offerings."},
 {id:"neem-leaf",name:"Neem leaf",description:"Neem leaf for puja and religious offerings."},
 {id:"bay-leaf",name:"Bay leaf",description:"Bay leaf for puja and religious offerings."}
 ];
+
 const PRODUCT_IMAGES={
 "raksha-thread":"images/raksha-thread.png",
 "milk-barfi":"images/milk-barfi.jpg",
 "ladoo":"images/ladoo.jpg",
 "gulab-jamun":"images/gulab-jamun.jpg"
 };
-let store={products:DEFAULT_PRODUCTS.map(x=>({...x})),freeItems:DEFAULT_FREE.map(x=>({...x})),settings:{vatRate:12.5}};
+
+let store={
+products:DEFAULT_PRODUCTS.map(x=>({...x})),
+freeItems:DEFAULT_FREE.map(x=>({...x})),
+settings:{vatRate:12.5}
+};
+
 let approvedExchangeRates={rates:{},rateDate:""};
 let activePromotion=null;
 let listeners=[];
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(n){return "TT$"+Number(n||0).toFixed(2);}
-function todayLocal(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+/* HELPERS */
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function money(n){
+return "TT$"+Number(n||0).toFixed(2);
+}
+
+function todayLocal(){
+const d=new Date();
+return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
 function productImage(p){
- if(p.image){const v=String(p.image).trim();if(/^https?:\/\//i.test(v)||v.startsWith("/")||v.startsWith("./")||v.startsWith("images/"))return v;if(PRODUCT_IMAGES[p.id])return PRODUCT_IMAGES[p.id];}
- if(PRODUCT_IMAGES[p.id])return PRODUCT_IMAGES[p.id];
- const n=String(p.name||"").toLowerCase();
- if(n.includes("raksha")&&n.includes("thread"))return PRODUCT_IMAGES["raksha-thread"];
- if(n.includes("barfi"))return PRODUCT_IMAGES["milk-barfi"];
- if(n.includes("ladoo")||n.includes("laddu"))return PRODUCT_IMAGES.ladoo;
- if(n.includes("gulab")&&n.includes("jamun"))return PRODUCT_IMAGES["gulab-jamun"];
- return "";
+if(p.image){
+const v=String(p.image).trim();
+if(/^https?:\/\//i.test(v)||v.startsWith("/")||v.startsWith("./")||v.startsWith("images/"))return v;
+if(PRODUCT_IMAGES[p.id])return PRODUCT_IMAGES[p.id];
 }
+if(PRODUCT_IMAGES[p.id])return PRODUCT_IMAGES[p.id];
+const n=String(p.name||"").toLowerCase();
+if(n.includes("raksha")&&n.includes("thread"))return PRODUCT_IMAGES["raksha-thread"];
+if(n.includes("barfi"))return PRODUCT_IMAGES["milk-barfi"];
+if(n.includes("ladoo")||n.includes("laddu"))return PRODUCT_IMAGES.ladoo;
+if(n.includes("gulab")&&n.includes("jamun"))return PRODUCT_IMAGES["gulab-jamun"];
+return "";
+}
+
 function basePrice(p){
- if(p.scheduledPrice!==undefined&&p.scheduledPrice!==""&&p.scheduledPriceEffectiveDate&&todayLocal()>=String(p.scheduledPriceEffectiveDate).slice(0,10))return Number(p.scheduledPrice);
- return Number(p.price||0);
+if(p.scheduledPrice!==undefined&&p.scheduledPrice!==""&&p.scheduledPriceEffectiveDate&&todayLocal()>=String(p.scheduledPriceEffectiveDate).slice(0,10)){
+return Number(p.scheduledPrice);
 }
+return Number(p.price||0);
+}
+
+/* PROMOTIONS */
 function promoApplies(p){
- const x=activePromotion;if(!x||x.enabled===false)return false;
- const d=todayLocal();if(x.startDate&&d<x.startDate)return false;if(x.endDate&&d>x.endDate)return false;
- if(x.scope==="selected"&&!(x.productIds||[]).includes(p.id))return false;
- return true;
+const x=activePromotion;
+if(!x||x.enabled===false)return false;
+const d=todayLocal();
+if(x.startDate&&d<x.startDate)return false;
+if(x.endDate&&d>x.endDate)return false;
+if(x.scope==="selected"&&!(x.productIds||[]).includes(p.id))return false;
+return true;
 }
+
 function effectiveProduct(p){
- const original=basePrice(p);let price=original;
- if(promoApplies(p)){const v=Math.max(0,Number(activePromotion.value||0));if(activePromotion.type==="percent")price=price*(1-Math.min(100,v)/100);else if(activePromotion.type==="fixed")price=Math.max(0,price-v);else if(activePromotion.type==="salePrice")price=Math.min(price,v);}
- return {...p,image:productImage(p),originalPrice:original,price:Number(price.toFixed(2)),isPromotion:price<original};
+const original=basePrice(p);
+let price=original;
+if(promoApplies(p)){
+const v=Math.max(0,Number(activePromotion.value||0));
+if(activePromotion.type==="percent")price=price*(1-Math.min(100,v)/100);
+else if(activePromotion.type==="fixed")price=Math.max(0,price-v);
+else if(activePromotion.type==="salePrice")price=Math.min(price,v);
 }
-function activeProducts(){return (store.products||[]).filter(p=>p.active!==false).map(effectiveProduct);}
-function getProduct(id){return activeProducts().find(p=>p.id===id);}
+return {...p,image:productImage(p),originalPrice:original,price:Number(price.toFixed(2)),isPromotion:price<original};
+}
+
+function activeProducts(){
+return (store.products||[]).filter(p=>p.active!==false).map(effectiveProduct);
+}
+
+function getProduct(id){
+return activeProducts().find(p=>p.id===id);
+}
+
+/* PRODUCT DISPLAY */
 function renderProducts(){
- const products=activeProducts();
- document.getElementById("productGrid").innerHTML=products.map(p=>{
-  const stockKnown=p.stockOnHand!==undefined&&p.stockOnHand!==null&&p.stockOnHand!=="";
-  const unavailable=stockKnown&&Number(p.stockOnHand)<=0;
-  const image=p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.parentElement.textContent='Product image unavailable'">`:"<span>Product image<br>can be added</span>";
-  return `<article class="card"><div class="pic">${image}</div><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||"")}</div><div class="price">${p.tax==="quote"||p.price<=0?"Price on request":money(p.price)+" / "+esc(p.unit||"pc")}</div>${p.isPromotion?`<p class="notice">Special offer · Was ${money(p.originalPrice)}</p>`:""}${stockKnown?`<p class="notice">${unavailable?"Currently unavailable":Number(p.stockOnHand)+" available"}</p>`:""}<div class="card-actions"><button class="card-add" data-add-product="${esc(p.id)}" ${unavailable?"disabled":""}>${unavailable?"Unavailable":"Add to Order ↓"}</button></div></article>`;
- }).join("");
- const free=store.freeItems?.length?store.freeItems:DEFAULT_FREE;
- document.getElementById("freeGrid").innerHTML=free.map(x=>`<div class="free"><strong>✓ ${esc(x.name)} — FREE</strong><p>${esc(x.description||"")}</p></div>`).join("");
- renderFreeItemChoices();
+const products=activeProducts();
+
+document.getElementById("productGrid").innerHTML=products.map(p=>{
+const stockKnown=p.stockOnHand!==undefined&&p.stockOnHand!==null&&p.stockOnHand!=="";
+const unavailable=stockKnown&&Number(p.stockOnHand)<=0;
+
+const image=p.image
+?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.parentElement.textContent='Product image unavailable'">`
+:"<span>Product image<br>can be added</span>";
+
+return `
+<article class="card">
+<div class="pic">${image}</div>
+<h3>${esc(p.name)}</h3>
+<div class="desc">${esc(p.description||"")}</div>
+<div class="price">${p.tax==="quote"||p.price<=0?"Price on request":money(p.price)+" / "+esc(p.unit||"pc")}</div>
+${p.isPromotion?`<p class="notice">Special offer · Was ${money(p.originalPrice)}</p>`:""}
+${stockKnown?`<p class="notice">${unavailable?"Currently unavailable":Number(p.stockOnHand)+" available"}</p>`:""}
+<div class="card-actions">
+<button class="card-add" data-add-product="${esc(p.id)}" ${unavailable?"disabled":""}>
+${unavailable?"Unavailable":"Add to Order ↓"}
+</button>
+</div>
+</article>`;
+}).join("");
+
+const free=store.freeItems?.length?store.freeItems:DEFAULT_FREE;
+
+document.getElementById("freeGrid").innerHTML=free.map(x=>`
+<div class="free">
+<strong>✓ ${esc(x.name)} — FREE</strong>
+<p>${esc(x.description||"")}</p>
+</div>`).join("");
+
+renderFreeItemChoices();
 }
+
 function renderFreeItemChoices(){
- const items=store.freeItems?.length?store.freeItems:DEFAULT_FREE;
- document.getElementById("freeItemChoices").innerHTML=items.map((x,i)=>`<div class="free-request-item"><label for="freeQty${i}">${esc(x.name)}</label><input id="freeQty${i}" class="free-qty" data-id="${esc(x.id||x.name)}" data-name="${esc(x.name)}" type="number" min="0" step="1" value="0"></div>`).join("");
+const items=store.freeItems?.length?store.freeItems:DEFAULT_FREE;
+
+document.getElementById("freeItemChoices").innerHTML=items.map((x,i)=>`
+<div class="free-request-item">
+<label for="freeQty${i}">${esc(x.name)}</label>
+<input id="freeQty${i}" class="free-qty" data-id="${esc(x.id||x.name)}" data-name="${esc(x.name)}" type="number" min="0" step="1" value="0">
+</div>`).join("");
 }
-function selectedFreeItems(){return [...document.querySelectorAll(".free-qty")].map(x=>({id:x.dataset.id,name:x.dataset.name,quantity:Math.max(0,Math.floor(Number(x.value)||0)),unitPrice:0,lineTotal:0})).filter(x=>x.quantity>0);}
-function productOptions(){return activeProducts().map(p=>{const unavailable=p.stockOnHand!==undefined&&p.stockOnHand!==null&&Number(p.stockOnHand)<=0;return `<option value="${esc(p.id)}" ${unavailable?"disabled":""}>${esc(p.name)} — ${p.tax==="quote"||p.price<=0?"Price on request":money(p.price)}</option>`;}).join("");}
+
+function selectedFreeItems(){
+return [...document.querySelectorAll(".free-qty")]
+.map(x=>({
+id:x.dataset.id,
+name:x.dataset.name,
+quantity:Math.max(0,Math.floor(Number(x.value)||0)),
+unitPrice:0,
+lineTotal:0
+}))
+.filter(x=>x.quantity>0);
+}
+
+function productOptions(){
+return activeProducts().map(p=>{
+const unavailable=p.stockOnHand!==undefined&&p.stockOnHand!==null&&Number(p.stockOnHand)<=0;
+return `<option value="${esc(p.id)}" ${unavailable?"disabled":""}>${esc(p.name)} — ${p.tax==="quote"||p.price<=0?"Price on request":money(p.price)}</option>`;
+}).join("");
+}
+
+/* ORDER FORM */
 function addRow(selectedId){
- const d=document.createElement("div");d.className="order-row";
- d.innerHTML=`<div class="field"><label>Product</label><select class="sel" onchange="calc()">${productOptions()}</select></div><div class="field"><label>Qty</label><input class="qty" type="number" min="1" step="1" value="1" oninput="calc()"></div><div class="field"><label>Line total</label><input class="line" readonly value="TT$0.00"></div><button class="remove" type="button" title="Remove" aria-label="Remove item">×</button>`;
- d.querySelector(".remove").onclick=()=>{d.remove();calc();};
- document.getElementById("orderRows").appendChild(d);
- if(selectedId)d.querySelector(".sel").value=selectedId;
- calc();
+const d=document.createElement("div");
+d.className="order-row";
+
+d.innerHTML=`
+<div class="field">
+<label>Product</label>
+<select class="sel" onchange="calc()">${productOptions()}</select>
+</div>
+<div class="field">
+<label>Qty</label>
+<input class="qty" type="number" min="1" step="1" value="1" oninput="calc()">
+</div>
+<div class="field">
+<label>Line total</label>
+<input class="line" readonly value="TT$0.00">
+</div>
+<button class="remove" type="button" title="Remove" aria-label="Remove item">×</button>`;
+
+d.querySelector(".remove").onclick=()=>{
+d.remove();
+calc();
+};
+
+document.getElementById("orderRows").appendChild(d);
+if(selectedId)d.querySelector(".sel").value=selectedId;
+calc();
 }
-function addProductToOrder(id){if(!getProduct(id))return;addRow(id);document.getElementById("order").scrollIntoView({behavior:"smooth"});document.getElementById("error").textContent="Product added to your order. Adjust the quantity if needed.";}
+
+function addProductToOrder(id){
+if(!getProduct(id))return;
+addRow(id);
+document.getElementById("order").scrollIntoView({behavior:"smooth"});
+document.getElementById("error").textContent="Product added to your order. Adjust the quantity if needed.";
+}
+
 function calc(){
- let taxable=0,vat=0,zero=0;
- document.querySelectorAll(".order-row").forEach(r=>{
-  const p=getProduct(r.querySelector(".sel").value),q=Math.max(0,Math.floor(Number(r.querySelector(".qty").value)||0)),line=p?Number((p.price*q).toFixed(2)):0;
-  r.querySelector(".line").value=money(line);
-  if(!p||p.tax==="quote")return;
-  if(p.tax==="inclusive"){const net=line/(1+Number(store.settings.vatRate||12.5)/100);taxable+=net;vat+=line-net;}
-  else if(p.tax==="taxable"){taxable+=line;vat+=line*Number(store.settings.vatRate||12.5)/100;}
-  else zero+=line;
- });
- document.getElementById("taxable").textContent=money(taxable);
- document.getElementById("vat").textContent=money(vat);
- document.getElementById("zero").textContent=money(zero);
- document.getElementById("grand").textContent=money(taxable+vat+zero);
- document.getElementById("vatLabel").textContent=`VAT (${Number(store.settings.vatRate||12.5)}%)`;
- updateCurrencyPreview();
- return {taxable:Number(taxable.toFixed(2)),vat:Number(vat.toFixed(2)),zero:Number(zero.toFixed(2)),total:Number((taxable+vat+zero).toFixed(2))};
+let taxable=0,vat=0,zero=0;
+
+document.querySelectorAll(".order-row").forEach(r=>{
+const p=getProduct(r.querySelector(".sel").value);
+const q=Math.max(0,Math.floor(Number(r.querySelector(".qty").value)||0));
+const line=p?Number((p.price*q).toFixed(2)):0;
+
+r.querySelector(".line").value=money(line);
+
+if(!p||p.tax==="quote")return;
+
+if(p.tax==="inclusive"){
+const net=line/(1+Number(store.settings.vatRate||12.5)/100);
+taxable+=net;
+vat+=line-net;
+}else if(p.tax==="taxable"){
+taxable+=line;
+vat+=line*Number(store.settings.vatRate||12.5)/100;
+}else{
+zero+=line;
 }
+});
+
+document.getElementById("taxable").textContent=money(taxable);
+document.getElementById("vat").textContent=money(vat);
+document.getElementById("zero").textContent=money(zero);
+document.getElementById("grand").textContent=money(taxable+vat+zero);
+document.getElementById("vatLabel").textContent=`VAT (${Number(store.settings.vatRate||12.5)}%)`;
+
+updateCurrencyPreview();
+
+return {
+taxable:Number(taxable.toFixed(2)),
+vat:Number(vat.toFixed(2)),
+zero:Number(zero.toFixed(2)),
+total:Number((taxable+vat+zero).toFixed(2))
+};
+}
+
+/* CURRENCY */
 function updateCurrencyPreview(){
- const code=document.getElementById("paymentCurrency").value,total=Number((document.getElementById("grand").textContent||"").replace(/[^0-9.]/g,""))||0;
- const rate=code==="TTD"?1:Number(approvedExchangeRates.rates?.[code]||0);
- const symbols={TTD:"TT$",USD:"US$",CAD:"CA$",GBP:"£"};
- document.getElementById("currencyEstimate").textContent=rate?(symbols[code]+(total/rate).toFixed(2)):"Awaiting approval";
- document.getElementById("currencyRateInfo").textContent=rate?(code==="TTD"?"TTD is the accounting and VAT base currency.":`Approved reference: 1 ${code} = TT$${rate.toFixed(4)}. Rate date: ${approvedExchangeRates.rateDate||"not recorded"}.`):"This currency is unavailable until an administrator approves a rate. Please choose TTD.";
+const code=document.getElementById("paymentCurrency").value;
+const total=Number((document.getElementById("grand").textContent||"").replace(/[^0-9.]/g,""))||0;
+const rate=code==="TTD"?1:Number(approvedExchangeRates.rates?.[code]||0);
+const symbols={TTD:"TT$",USD:"US$",CAD:"CA$",GBP:"£"};
+
+document.getElementById("currencyEstimate").textContent=rate
+?(symbols[code]+(total/rate).toFixed(2))
+:"Awaiting approval";
+
+document.getElementById("currencyRateInfo").textContent=rate
+?(code==="TTD"?"TTD is the accounting and VAT base currency.":`Approved reference: 1 ${code} = TT$${rate.toFixed(4)}. Rate date: ${approvedExchangeRates.rateDate||"not recorded"}.`)
+:"This currency is unavailable until an administrator approves a rate. Please choose TTD.";
 }
-function makeOrderNumber(){const d=new Date(),p=n=>String(n).padStart(2,"0");return `SL-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${Math.floor(100+Math.random()*900)}`;}
-async function saveOrderToFirebase(){
- const name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),email=document.getElementById("email").value.trim(),notes=document.getElementById("notes").value.trim(),requiredDate=document.getElementById("requiredDate").value;
- if(!name||!phone||!requiredDate){document.getElementById("error").textContent="Please enter your name, phone / WhatsApp number, and required / collection date.";return null;}
- const items=[];let subtotal=0,taxable=0,vat=0,zero=0;
- for(const r of document.querySelectorAll(".order-row")){
-  const p=getProduct(r.querySelector(".sel").value),q=Math.max(0,Math.floor(Number(r.querySelector(".qty").value)||0));
-  if(!p||!q)continue;
-  if(p.tax==="quote")continue;
-  if(p.stockOnHand!==undefined&&p.stockOnHand!==null&&Number(p.stockOnHand)<q){document.getElementById("error").textContent=`Only ${p.stockOnHand} ${p.unit||"unit(s)"} of ${p.name} currently available.`;return null;}
-  const line=Number((p.price*q).toFixed(2));let net=0,t=0,z=0;
-  if(p.tax==="inclusive"){net=line/(1+Number(store.settings.vatRate||12.5)/100);t=line-net;}
-  else if(p.tax==="taxable"){net=line;t=line*Number(store.settings.vatRate||12.5)/100;}
-  else z=line;
-  subtotal+=line;taxable+=net;vat+=t;zero+=z;
-  items.push({productId:p.id,productName:p.name,quantity:q,unitPrice:Number(p.price),originalUnitPrice:Number(p.originalPrice),taxType:p.tax,lineTotal:line,taxableAmount:Number(net.toFixed(2)),vatAmount:Number(t.toFixed(2)),zeroRatedAmount:Number(z.toFixed(2)),promotionName:p.isPromotion?activePromotion?.name||"":""});
- }
- if(!items.length){document.getElementById("error").textContent="Please add at least one priced product to the order. Price-on-request items must be confirmed with us separately.";return null;}
- const currency=document.getElementById("paymentCurrency").value,rate=currency==="TTD"?1:Number(approvedExchangeRates.rates?.[currency]||0);
- if(!rate){document.getElementById("error").textContent="That foreign currency is awaiting administrator approval. Please select TTD.";return null;}
- const orderNumber=makeOrderNumber(),freeItems=selectedFreeItems();
- const order={orderNumber,createdAt:firebase.firestore.FieldValue.serverTimestamp(),customerName:name,customerPhone:phone,customerEmail:email,notes,requiredDate,freeItems,paymentCurrency:currency,exchangeRateTTDPerUnit:rate,exchangeRateDate:currency==="TTD"?"":approvedExchangeRates.rateDate||"",foreignPaymentAmount:Number(((taxable+vat+zero)/rate).toFixed(2)),status:"Pending",subtotal:Number(subtotal.toFixed(2)),discountAmount:0,taxableAmount:Number(taxable.toFixed(2)),vatRate:Number(store.settings.vatRate||12.5),vatAmount:Number(vat.toFixed(2)),zeroRatedAmount:Number(zero.toFixed(2)),total:Number((taxable+vat+zero).toFixed(2)),promotionName:activePromotion?.name||"",items};
- try{const ref=await db.collection("orders").add(order);return {id:ref.id,orderNumber,order};}
- catch(e){console.error(e);document.getElementById("error").textContent="We could not save your order. Please check your internet connection and try again.";return null;}
+
+function makeOrderNumber(){
+const d=new Date();
+const p=n=>String(n).padStart(2,"0");
+return `SL-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${Math.floor(100+Math.random()*900)}`;
 }
+
+/* BUILD ORDER DATA */
+function buildOrderData(){
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const email=document.getElementById("email").value.trim();
+const notes=document.getElementById("notes").value.trim();
+const requiredDate=document.getElementById("requiredDate").value;
+
+if(!name||!phone||!requiredDate){
+document.getElementById("error").textContent="Please enter your name, phone / WhatsApp number, and required / collection date.";
+return null;
+}
+
+const items=[];
+let subtotal=0,taxable=0,vat=0,zero=0;
+
+for(const r of document.querySelectorAll(".order-row")){
+const p=getProduct(r.querySelector(".sel").value);
+const q=Math.max(0,Math.floor(Number(r.querySelector(".qty").value)||0));
+
+if(!p||!q)continue;
+if(p.tax==="quote")continue;
+
+if(p.stockOnHand!==undefined&&p.stockOnHand!==null&&Number(p.stockOnHand)<q){
+document.getElementById("error").textContent=`Only ${p.stockOnHand} ${p.unit||"unit(s)"} of ${p.name} currently available.`;
+return null;
+}
+
+const line=Number((p.price*q).toFixed(2));
+let net=0,t=0,z=0;
+
+if(p.tax==="inclusive"){
+net=line/(1+Number(store.settings.vatRate||12.5)/100);
+t=line-net;
+}else if(p.tax==="taxable"){
+net=line;
+t=line*Number(store.settings.vatRate||12.5)/100;
+}else{
+z=line;
+}
+
+subtotal+=line;
+taxable+=net;
+vat+=t;
+zero+=z;
+
+items.push({
+productId:p.id,
+productName:p.name,
+quantity:q,
+unitPrice:Number(p.price),
+originalUnitPrice:Number(p.originalPrice),
+taxType:p.tax,
+lineTotal:line,
+taxableAmount:Number(net.toFixed(2)),
+vatAmount:Number(t.toFixed(2)),
+zeroRatedAmount:Number(z.toFixed(2)),
+promotionName:p.isPromotion?activePromotion?.name||"":""
+});
+}
+
+if(!items.length){
+document.getElementById("error").textContent="Please add at least one priced product to the order. Price-on-request items must be confirmed with us separately.";
+return null;
+}
+
+const currency=document.getElementById("paymentCurrency").value;
+const rate=currency==="TTD"?1:Number(approvedExchangeRates.rates?.[currency]||0);
+
+if(!rate){
+document.getElementById("error").textContent="That foreign currency is awaiting administrator approval. Please select TTD.";
+return null;
+}
+
+const orderNumber=makeOrderNumber();
+const freeItems=selectedFreeItems();
+
+return {
+orderNumber,
+customerName:name,
+customerPhone:phone,
+customerEmail:email,
+notes,
+requiredDate,
+freeItems,
+paymentCurrency:currency,
+exchangeRateTTDPerUnit:rate,
+exchangeRateDate:currency==="TTD"?"":approvedExchangeRates.rateDate||"",
+foreignPaymentAmount:Number(((taxable+vat+zero)/rate).toFixed(2)),
+status:"Pending",
+subtotal:Number(subtotal.toFixed(2)),
+discountAmount:0,
+taxableAmount:Number(taxable.toFixed(2)),
+vatRate:Number(store.settings.vatRate||12.5),
+vatAmount:Number(vat.toFixed(2)),
+zeroRatedAmount:Number(zero.toFixed(2)),
+total:Number((taxable+vat+zero).toFixed(2)),
+promotionName:activePromotion?.name||"",
+items
+};
+}
+
+/* OFFLINE ORDER STORAGE */
+const OFFLINE_QUEUE_KEY="satyanands_limited_pending_orders_v1";
+
+function getOfflineQueue(){
+try{
+return JSON.parse(localStorage.getItem(OFFLINE_QUEUE_KEY)||"[]");
+}catch(e){
+console.warn("Could not read offline order queue",e);
+return [];
+}
+}
+
+function saveOfflineQueue(queue){
+localStorage.setItem(OFFLINE_QUEUE_KEY,JSON.stringify(queue));
+}
+
+function addOfflineOrder(order){
+const queue=getOfflineQueue();
+queue.push({
+orderNumber:order.orderNumber,
+order:order,
+savedAt:new Date().toISOString()
+});
+saveOfflineQueue(queue);
+}
+
+function updateOfflineStatus(){
+const el=document.getElementById("offlineStatus");
+if(!navigator.onLine){
+el.textContent="You are offline. Orders can be saved on this device and sent when internet returns.";
+el.classList.add("show");
+}else{
+const count=getOfflineQueue().length;
+if(count){
+el.textContent=`Internet connection restored. ${count} saved order(s) waiting to be sent.`;
+el.classList.add("show");
+}else{
+el.classList.remove("show");
+}
+}
+}
+
+/* SEND AN ORDER TO FIREBASE */
+async function uploadOrder(order){
+const data={
+...order,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+};
+
+/* A fixed document ID helps prevent duplicate submissions during retries. */
+await db.collection("orders").doc(order.orderNumber).set(data,{merge:false});
+}
+
+/* RETRY ORDERS SAVED OFFLINE */
+let syncingOfflineOrders=false;
+
+async function syncOfflineOrders(){
+if(syncingOfflineOrders||!navigator.onLine)return;
+syncingOfflineOrders=true;
+
+try{
+const queue=getOfflineQueue();
+if(!queue.length){
+updateOfflineStatus();
+return;
+}
+
+const remaining=[];
+
+for(const entry of queue){
+try{
+await uploadOrder(entry.order);
+}catch(e){
+console.warn("Offline order still waiting to upload",e);
+remaining.push(entry);
+}
+}
+
+saveOfflineQueue(remaining);
+updateOfflineStatus();
+
+}catch(e){
+console.error("Offline order sync problem",e);
+}finally{
+syncingOfflineOrders=false;
+}
+}
+
+/* ORDER CONFIRMATION DISPLAY */
+function showConfirmation(order,wasOffline){
+document.getElementById("confirmedOrderNumber").textContent=order.orderNumber;
+
+document.getElementById("confirmationHeading").textContent=wasOffline
+?"Order saved on this device"
+:"We received your order request!";
+
+document.getElementById("confirmationMessage").textContent=wasOffline
+?"Your order is saved on this device but has NOT yet reached Satyanand's Limited. It will be sent when your internet connection returns."
+:"Your request has been saved. It is awaiting confirmation from Satyanand's Limited.";
+
+let html=order.items.map(i=>`
+<div class="confirm-line">
+<span>${esc(i.productName)} × ${i.quantity}</span>
+<strong>${money(i.lineTotal)}</strong>
+</div>`).join("");
+
+if(order.freeItems.length){
+html+=`
+<div class="confirm-line">
+<strong>Complimentary items — FREE</strong>
+<strong>TT$0.00</strong>
+</div>`;
+html+=order.freeItems.map(i=>`
+<div class="confirm-line">
+<span>${esc(i.name)}</span>
+<strong>× ${i.quantity}</strong>
+</div>`).join("");
+}
+
+html+=`
+<div class="confirm-line">
+<span>Required / collection date</span>
+<strong>${esc(order.requiredDate)}</strong>
+</div>
+<div class="confirm-line">
+<span>Phone / WhatsApp</span>
+<strong>${esc(order.customerPhone)}</strong>
+</div>
+<div class="confirm-line confirm-total">
+<span>Final total</span>
+<strong>${money(order.total)}</strong>
+</div>`;
+
+document.getElementById("confirmedOrderDetails").innerHTML=html;
+
+document.getElementById("confirmationFootnote").textContent=wasOffline
+?"IMPORTANT: Keep this order number. Your order is not received by the business until it has successfully uploaded."
+:"We will contact you on the phone number provided to confirm your order.";
+
+document.getElementById("orderConfirmation").hidden=false;
+document.getElementById("orderConfirmation").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* SUBMIT ORDER */
 async function sendOrder(){
- const button=document.querySelector(".wa");if(button.disabled)return;
- button.disabled=true;button.textContent="Submitting your order…";document.getElementById("error").textContent="Submitting your order request securely…";
- const result=await saveOrderToFirebase();
- if(!result){button.disabled=false;button.textContent="Submit Order Request";return;}
- const order=result.order;
- document.getElementById("confirmedOrderNumber").textContent=result.orderNumber;
- let html=order.items.map(i=>`<div class="confirm-line"><span>${esc(i.productName)} × ${i.quantity}</span><strong>${money(i.lineTotal)}</strong></div>`).join("");
- if(order.freeItems.length)html+=`<div class="confirm-line"><strong>Complimentary items — FREE</strong><strong>TT$0.00</strong></div>`+order.freeItems.map(i=>`<div class="confirm-line"><span>${esc(i.name)}</span><strong>× ${i.quantity}</strong></div>`).join("");
- html+=`<div class="confirm-line"><span>Required / collection date</span><strong>${esc(order.requiredDate)}</strong></div><div class="confirm-line"><span>Phone / WhatsApp</span><strong>${esc(order.customerPhone)}</strong></div><div class="confirm-line confirm-total"><span>Final total</span><strong>${money(order.total)}</strong></div>`;
- document.getElementById("confirmedOrderDetails").innerHTML=html;
- document.getElementById("orderConfirmation").hidden=false;
- document.getElementById("error").textContent=`Thank you, ${order.customerName}. Your order request ${result.orderNumber} has been received and is awaiting confirmation.`;
- document.getElementById("orderConfirmation").scrollIntoView({behavior:"smooth",block:"center"});
- button.disabled=false;button.textContent="Submit Another Order";
- button.onclick=()=>{document.getElementById("orderConfirmation").hidden=true;document.getElementById("error").textContent="";["name","phone","email","requiredDate","notes"].forEach(id=>document.getElementById(id).value="");document.querySelectorAll(".free-qty").forEach(x=>x.value=0);document.getElementById("orderRows").innerHTML="";addRow();button.textContent="Submit Order Request";button.onclick=sendOrder;};
+const button=document.querySelector(".wa");
+if(button.disabled)return;
+
+button.disabled=true;
+button.textContent="Submitting your order…";
+document.getElementById("error").textContent="Preparing your order request…";
+
+const order=buildOrderData();
+
+if(!order){
+button.disabled=false;
+button.textContent="Submit Order Request";
+return;
 }
+
+if(!navigator.onLine){
+try{
+addOfflineOrder(order);
+showConfirmation(order,true);
+document.getElementById("error").textContent="Your order is saved on this device. It has not yet been sent to the business.";
+button.textContent="Submit Another Order";
+button.disabled=false;
+button.onclick=resetOrderForm;
+updateOfflineStatus();
+return;
+}catch(e){
+console.error(e);
+document.getElementById("error").textContent="This device could not save your order. Please check your device storage and try again.";
+button.disabled=false;
+button.textContent="Submit Order Request";
+return;
+}
+}
+
+try{
+await uploadOrder(order);
+showConfirmation(order,false);
+document.getElementById("error").textContent=`Thank you, ${order.customerName}. Your order request ${order.orderNumber} has been received and is awaiting confirmation.`;
+button.textContent="Submit Another Order";
+button.disabled=false;
+button.onclick=resetOrderForm;
+}catch(e){
+console.error("Firebase order submission failed",e);
+
+/* If upload fails, retain the order locally instead of losing it. */
+try{
+addOfflineOrder(order);
+showConfirmation(order,true);
+document.getElementById("error").textContent="We could not reach the order service. Your order has been saved on this device but has not yet reached the business.";
+button.textContent="Submit Another Order";
+button.disabled=false;
+button.onclick=resetOrderForm;
+updateOfflineStatus();
+}catch(saveError){
+console.error(saveError);
+document.getElementById("error").textContent="We could not submit or save your order. Please try again when your connection is stable.";
+button.disabled=false;
+button.textContent="Submit Order Request";
+}
+}
+}
+
+function resetOrderForm(){
+document.getElementById("orderConfirmation").hidden=true;
+document.getElementById("error").textContent="";
+["name","phone","email","requiredDate","notes"].forEach(id=>{
+document.getElementById(id).value="";
+});
+document.querySelectorAll(".free-qty").forEach(x=>x.value=0);
+document.getElementById("orderRows").innerHTML="";
+addRow();
+
+const button=document.querySelector(".wa");
+button.textContent="Submit Order Request";
+button.onclick=sendOrder;
+}
+
+/* SCHEDULED PRICE NOTICES */
 function renderPriceNotice(){
- const d=todayLocal(),list=(store.products||[]).filter(p=>p.scheduledPriceEffectiveDate&&p.scheduledPrice!==undefined&&p.scheduledPrice!==""&&p.scheduledPriceEffectiveDate>=d&&p.scheduledPriceEffectiveDate<=new Date(Date.now()+14*86400000).toISOString().slice(0,10));
- const el=document.getElementById("priceNotice");
- if(!list.length){el.style.display="none";return;}
- el.style.display="block";el.textContent="Price update notice: "+list.map(p=>`${p.name} will be ${money(p.scheduledPrice)} from ${p.scheduledPriceEffectiveDate}.`).join(" ");
+const d=todayLocal();
+const limit=new Date(Date.now()+14*86400000).toISOString().slice(0,10);
+
+const list=(store.products||[]).filter(p=>
+p.scheduledPriceEffectiveDate&&
+p.scheduledPrice!==undefined&&
+p.scheduledPrice!==""&&
+p.scheduledPriceEffectiveDate>=d&&
+p.scheduledPriceEffectiveDate<=limit
+);
+
+const el=document.getElementById("priceNotice");
+
+if(!list.length){
+el.style.display="none";
+return;
 }
+
+el.style.display="block";
+el.textContent="Price update notice: "+list.map(p=>
+`${p.name} will be ${money(p.scheduledPrice)} from ${p.scheduledPriceEffectiveDate}.`
+).join(" ");
+}
+
+/* FESTIVAL THEMES */
 function applyFestivalTheme(t){
- const active=!!t&&t.enabled!==false&&(!t.startDate||todayLocal()>=t.startDate)&&(!t.endDate||todayLocal()<=t.endDate);
- const primary=active&&t.primary?t.primary:"#071a35",accent=active&&t.accent?t.accent:"#d5ad48",background=active&&t.background?t.background:"#fbf8f0";
- const root=document.documentElement;root.style.setProperty("--navy",primary);root.style.setProperty("--navy2",primary);root.style.setProperty("--navy3",primary);root.style.setProperty("--gold",accent);root.style.setProperty("--gold2",accent);root.style.setProperty("--cream",background);root.style.setProperty("--paper",background);
- const hero=document.querySelector(".hero");hero.style.backgroundImage=active&&t.imageUrl?`linear-gradient(135deg,${primary}e8,${primary}bb),url("${String(t.imageUrl).replace(/"/g,"%22")}")`:`radial-gradient(ellipse at 50% 0%,${primary} 0%,transparent 52%),linear-gradient(135deg,${primary},${primary})`;
- document.getElementById("heroHeading").textContent=active&&t.heading?t.heading:"Tradition, Made Special.";
- document.getElementById("heroSubheading").textContent=active&&t.subheading?t.subheading:"Authentic Indian sweets, hand-plaited raksha thread and selected religious essentials for your celebrations.";
- const labels={diwali:"🪔 Diwali Celebrations",ganesh:"🙏 Ganesh Utsav",raksha:"🪢 Raksha Bandhan",navratri:"✨ Navratri Celebrations",holi:"🌈 Holi Celebrations",shivratri:"🔱 Maha Shivratri",janmashtami:"🦚 Krishna Janmashtami"};
- const ribbon=document.getElementById("festivalRibbon"),label=active?(labels[t.preset]||t.festivalName||"Festival Celebrations"):"";ribbon.textContent=label;ribbon.classList.toggle("active",!!label);
+const active=!!t&&t.enabled!==false&&
+(!t.startDate||todayLocal()>=String(t.startDate).slice(0,10))&&
+(!t.endDate||todayLocal()<=String(t.endDate).slice(0,10));
+
+const primary=active&&t.primary?t.primary:"#071a35";
+const accent=active&&t.accent?t.accent:"#d5ad48";
+const background=active&&t.background?t.background:"#fbf8f0";
+
+const root=document.documentElement;
+
+root.style.setProperty("--navy",primary);
+root.style.setProperty("--navy2",primary);
+root.style.setProperty("--navy3",primary);
+root.style.setProperty("--gold",accent);
+root.style.setProperty("--gold2",accent);
+root.style.setProperty("--cream",background);
+root.style.setProperty("--paper",background);
+
+const hero=document.querySelector(".hero");
+
+if(active&&t.imageUrl){
+hero.style.backgroundImage=
+`linear-gradient(135deg,${primary}e8,${primary}bb),url("${String(t.imageUrl).replace(/"/g,"%22")}")`;
+}else{
+hero.style.backgroundImage=
+`radial-gradient(ellipse at 50% 0%,${primary} 0%,transparent 52%),linear-gradient(135deg,${primary},${primary})`;
 }
-function watch(ref,callback){const u=ref.onSnapshot(s=>{try{callback(s);}catch(e){console.error(e);}},e=>console.warn("Live update failed",e));listeners.push(u);}
+
+const heading=document.getElementById("heroHeading");
+const subheading=document.getElementById("heroSubheading");
+
+if(active&&t.heading){
+heading.textContent=t.heading;
+}else{
+heading.innerHTML='Tradition, <em>Made Special.</em>';
+}
+
+subheading.textContent=active&&t.subheading
+?t.subheading
+:"Authentic Indian sweets, hand-plaited raksha thread and selected religious essentials for your celebrations.";
+
+const labels={
+diwali:"🪔 Diwali Celebrations",
+ganesh:"🙏 Ganesh Utsav",
+raksha:"🪢 Raksha Bandhan",
+navratri:"✨ Navratri Celebrations",
+holi:"🌈 Holi Celebrations",
+shivratri:"🔱 Maha Shivratri",
+janmashtami:"🦚 Krishna Janmashtami",
+ganga:"🌊 Ganga Devi Celebrations",
+ganga_devi:"🌊 Ganga Devi Celebrations",
+christmas:"🎄 Christmas Celebrations",
+easter:"🐣 Easter Celebrations",
+eid:"🌙 Eid ul-Fitr",
+eid_ul_fitr:"🌙 Eid ul-Fitr",
+ram_navami:"🙏 Ram Navami",
+hanuman_jayanti:"🔱 Hanuman Jayanti",
+durga_puja:"🌺 Durga Puja",
+dhanteras:"✨ Dhanteras",
+govardhan_puja:"🌿 Govardhan Puja",
+tulsi_vivah:"🌿 Tulsi Vivah",
+kartik_purnima:"🪔 Kartik Purnima",
+gita_jayanti:"📖 Gita Jayanti",
+ganesh_chaturthi:"🙏 Ganesh Chaturthi",
+saraswati_puja:"📚 Saraswati Puja",
+maha_shivaratri:"🔱 Maha Shivaratri",
+krishna_janmashtami:"🦚 Krishna Janmashtami",
+phagwa:"🌈 Phagwa Celebrations"
+};
+
+const preset=String(t?.preset||t?.festivalId||"").toLowerCase().replace(/[\s-]+/g,"_");
+const label=active?(labels[preset]||t.festivalName||t.name||"Festival Celebrations"):"";
+
+const ribbon=document.getElementById("festivalRibbon");
+ribbon.textContent=label;
+ribbon.classList.toggle("active",!!label);
+}
+
+/* FIREBASE LIVE UPDATES */
+function watch(ref,callback){
+const unsubscribe=ref.onSnapshot(s=>{
+try{callback(s);}catch(e){console.error(e);}
+},e=>console.warn("Live update failed",e));
+
+listeners.push(unsubscribe);
+}
+
 function startLiveSync(){
- watch(db.collection("products"),s=>{if(!s.empty)store.products=s.docs.map(d=>({id:d.id,...d.data()}));renderProducts();refreshRows();renderPriceNotice();});
- watch(db.collection("settings").doc("business"),s=>{if(s.exists)store.settings={...store.settings,...s.data()};calc();});
- watch(db.collection("settings").doc("freeItems"),s=>{const a=s.exists?s.data().items:null;store.freeItems=Array.isArray(a)&&a.length?a:DEFAULT_FREE;renderProducts();});
- watch(db.collection("settings").doc("festivalTheme"),s=>applyFestivalTheme(s.exists?s.data():null));
- watch(db.collection("settings").doc("approvedExchangeRates"),s=>{approvedExchangeRates=s.exists?s.data():{rates:{},rateDate:""};updateCurrencyPreview();});
- watch(db.collection("settings").doc("activePromotion"),s=>{activePromotion=s.exists?s.data():null;renderProducts();refreshRows();calc();});
+watch(db.collection("products"),s=>{
+if(!s.empty){
+store.products=s.docs.map(d=>({id:d.id,...d.data()}));
 }
-function refreshRows(){document.querySelectorAll(".order-row .sel").forEach(s=>{const old=s.value;s.innerHTML=productOptions();if(getProduct(old))s.value=old;});calc();}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-add-product]");if(b)addProductToOrder(b.dataset.addProduct);});
-const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
-toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"✕ Close":"☰ Menu";});
-nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰ Menu";}));
-const dateInput=document.getElementById("requiredDate");dateInput.min=todayLocal();
+renderProducts();
+refreshRows();
+renderPriceNotice();
+});
+
+watch(db.collection("settings").doc("business"),s=>{
+if(s.exists){
+store.settings={...store.settings,...s.data()};
+}
+calc();
+});
+
+watch(db.collection("settings").doc("freeItems"),s=>{
+const a=s.exists?s.data().items:null;
+store.freeItems=Array.isArray(a)&&a.length?a:DEFAULT_FREE;
+renderProducts();
+});
+
+watch(db.collection("settings").doc("festivalTheme"),s=>{
+applyFestivalTheme(s.exists?s.data():null);
+});
+
+watch(db.collection("settings").doc("approvedExchangeRates"),s=>{
+approvedExchangeRates=s.exists?s.data():{rates:{},rateDate:""};
+updateCurrencyPreview();
+});
+
+watch(db.collection("settings").doc("activePromotion"),s=>{
+activePromotion=s.exists?s.data():null;
+renderProducts();
+refreshRows();
+calc();
+});
+}
+
+function refreshRows(){
+document.querySelectorAll(".order-row .sel").forEach(s=>{
+const old=s.value;
+s.innerHTML=productOptions();
+if(getProduct(old))s.value=old;
+});
+calc();
+}
+
+/* MENU */
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-add-product]");
+if(b)addProductToOrder(b.dataset.addProduct);
+});
+
+const toggle=document.getElementById("menuToggle");
+const nav=document.getElementById("mainNav");
+
+toggle.addEventListener("click",()=>{
+const open=nav.classList.toggle("open");
+toggle.setAttribute("aria-expanded",String(open));
+toggle.textContent=open?"✕ Close":"☰ Menu";
+});
+
+nav.querySelectorAll("a").forEach(a=>{
+a.addEventListener("click",()=>{
+nav.classList.remove("open");
+toggle.setAttribute("aria-expanded","false");
+toggle.textContent="☰ Menu";
+});
+});
+
+/* STARTUP */
+const dateInput=document.getElementById("requiredDate");
+dateInput.min=todayLocal();
+
 addRow();
 renderProducts();
-startLiveSync();
 updateCurrencyPreview();
 renderPriceNotice();
-setTimeout(()=>document.getElementById("install").style.display="block",2500);
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+applyFestivalTheme(null);
+updateOfflineStatus();
+
+/* FIREBASE CONNECTION */
+if(navigator.onLine){
+startLiveSync();
+}
+
+/* OFFLINE / ONLINE EVENTS */
+window.addEventListener("online",()=>{
+updateOfflineStatus();
+if(!listeners.length){
+startLiveSync();
+}
+syncOfflineOrders();
+});
+
+window.addEventListener("offline",()=>{
+updateOfflineStatus();
+});
+
+window.addEventListener("focus",()=>{
+if(navigator.onLine){
+syncOfflineOrders();
+}
+});
+
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden&&navigator.onLine){
+syncOfflineOrders();
+}
+});
+
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js")
+.then(()=>console.log("Service worker registered"))
+.catch(e=>console.warn("Service worker registration failed",e));
+});
+}
+
+/* INSTALL PROMPT */
+setTimeout(()=>{
+if(!localStorage.getItem("slInstallDismissed")){
+document.getElementById("install").style.display="block";
+}
+},2500);
+
+document.querySelector("#install button").addEventListener("click",()=>{
+localStorage.setItem("slInstallDismissed","yes");
+});
+
+/* TRY TO SEND ANY PREVIOUSLY SAVED ORDERS */
+if(navigator.onLine){
+setTimeout(syncOfflineOrders,2000);
+}
 </script>
 </body>
+
 </html>
